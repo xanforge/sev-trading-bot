@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Executable launcher: run the bot straight from a repo checkout.
+
+Usage:
+    ./sev-trading-bot demo
+    ./sev-trading-bot --help
+    ./sev-trading-bot import examples/sample_leads.csv --db leads.db
+
+No installation needed — this adds the repo's ``src/`` directory to
+``sys.path`` and delegates to the package CLI. Requires Python 3.10+.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+
+def _bootstrap() -> None:
+    repo_root = Path(__file__).resolve().parent
+    src_dir = repo_root / "src"
+    if src_dir.is_dir():
+        sys.path.insert(0, str(src_dir))
+
+
+if __name__ == "__main__":
+    _bootstrap()
+    try:
+        from sev_trading_bot.cli import main
+    except ImportError as exc:  # pragma: no cover - checkout layout guard
+        print(
+            "Could not import sev_trading_bot. "
+            "Run this launcher from the repository checkout, or install "
+            "the package first: pip install .",
+            file=sys.stderr,
+        )
+        raise SystemExit(1) from exc
+    raise SystemExit(main())

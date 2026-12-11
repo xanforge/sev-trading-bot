@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sev-trading-bot"
+version = "0.2.0"
+description = "SEV (Structure Engulfing Volume) auto-trading bot: storyline, engulfing zones, SNRC/QM entry models, volume-profile grading, backtest + paper trading. Paper-first, stdlib only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Godbless Niboro (XanForge)" }]
+keywords = ["trading", "backtest", "msnr", "engulfing", "volume-profile", "paper-trading"]
+dependencies = []
+
+[project.scripts]
+sev-trading-bot = "sev_trading_bot.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/xanforge/sev-trading-bot"
+Issues = "https://github.com/xanforge/sev-trading-bot/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
