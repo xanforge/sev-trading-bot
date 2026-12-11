@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Make launchers and scripts executable
+        run: |
+          chmod +x run.sh
+          for f in sev-trading-bot whatsapp-personal-bot; do
+            if [ -f "$f" ]; then chmod +x "$f"; fi
+          done
+          chmod +x scripts/* 2>/dev/null || true
+
+      - name: Run tests
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
