@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Make launchers and scripts executable
+        run: |
+          chmod +x run.sh
+          for f in sev-trading-bot whatsapp-personal-bot; do
+            if [ -f "$f" ]; then chmod +x "$f"; fi
+          done
+          chmod +x scripts/* 2>/dev/null || true
+
+      - name: Build zipapp
+        run: |
+          if [ -f scripts/build_zipapp.py ]; then
+            python scripts/build_zipapp.py
+          else
+            echo "scripts/build_zipapp.py not found; skipping zipapp build"
+          fi
+          ls -R dist 2>/dev/null || true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ github.event.repository.name }}-${{ github.ref_name }}
+          path: dist/*
+          if-no-files-found: warn
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          fail_on_unmatched_files: false
+          generate_release_notes: true
