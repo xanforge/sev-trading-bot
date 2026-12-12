@@ -9,7 +9,7 @@ description = "SEV (Structure Engulfing Volume) auto-trading bot: storyline, eng
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Godbless Niboro (XanForge)" }]
+authors = [{ name = "Blxkhearted Xvn (XanForge)" }]
 keywords = ["trading", "backtest", "msnr", "engulfing", "volume-profile", "paper-trading"]
 dependencies = []
 

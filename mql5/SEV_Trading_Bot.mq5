@@ -25,7 +25,7 @@
 //|    risks more than budget. Cent account strongly recommended.   |
 //|  - Optional JSON signal-file bridge (Python -> Files folder).    |
 //+------------------------------------------------------------------+
-#property copyright "Godbless Niboro (XanForge) - SEV by Blxkhearted Xvn"
+#property copyright "Blxkhearted Xvn (XanForge) - SEV by Blxkhearted Xvn"
 #property version   "1.00"
 #property strict
 
