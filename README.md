@@ -142,8 +142,8 @@ signals/                   signal-bridge output folder
 
 ## Services
 
-Built by **Blxkhearted Xvn (XanForge)** — Python automation: Telegram
+Built by **Godbless Niboro (XanForge)** — Python automation: Telegram
 bots, API integrations, workflow automation. Pilot projects $150–$250.
-Contact: xandamaestro@gmail.com · +2347037950212 · github.com/xanforge
+Contact: xandamaestro@gmail.com · +2348000000000 · github.com/xanforge
 
 MIT License. Trading involves substantial risk of loss.
